@@ -40,7 +40,7 @@ extension Year2025 {
 
           for line in lines.dropLast() {
             let index = line.index(line.startIndex, offsetBy: col)
-            num += line[index ... index]
+            num += line[index...index]
           }
 
           if let parsed = Int(num.trimmingCharacters(in: .whitespacesAndNewlines)) {
