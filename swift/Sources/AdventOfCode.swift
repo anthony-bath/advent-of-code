@@ -4,6 +4,7 @@ let allChallenges: [any AdventYear] = [
   Year2023(),
   Year2024(),
   Year2025(),
+  Year2026(),
 ]
 
 @main

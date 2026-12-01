@@ -44,5 +44,9 @@ let package = Package(
             name: "2025Tests",
             dependencies: ["AdventOfCode"]
         ),
+        .testTarget(
+            name: "2026Tests",
+            dependencies: ["AdventOfCode"]
+        ),
     ]
 )
