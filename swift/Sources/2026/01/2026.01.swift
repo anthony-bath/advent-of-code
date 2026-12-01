@@ -2,34 +2,25 @@ import Algorithms
 
 extension Year2026 {
   struct Day01: AdventDay {
-    var counts: [(Int, Int)] = []
+    let rankedIds: [Int]
 
     init(data _: String, lines: [String]) {
-      var freq: [String: Int] = [:]
+      var freq: [Int: Int] = [:]
 
       for num in lines {
-        if !freq.keys.contains(num) {
-          freq[num] = 0
-        }
-
-        freq[num]! += 1
+        guard let id = Int(num) else { continue }
+        freq[id, default: 0] += 1
       }
 
-      counts = freq.enumerated()
-        .map { (Int($1.key)!, $1.value) }
-        .sorted { $0.1 > $1.1 }
+      rankedIds = freq.sorted { $0.value > $1.value }.map(\.key)
     }
 
     func part1() -> Any {
-      return
-        counts.prefix(3)
-        .reduce(1, { $0 * $1.0 })
+      return rankedIds.prefix(3).reduce(1, *)
     }
 
     func part2() -> Any {
-      return
-        counts.suffix(3)
-        .reduce(1, { $0 * $1.0 })
+      return rankedIds.suffix(3).reduce(1, *)
     }
   }
 }
