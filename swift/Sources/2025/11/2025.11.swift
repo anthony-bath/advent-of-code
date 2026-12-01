@@ -42,7 +42,6 @@ extension Year2025 {
 
     func part2() -> Any {
       let scenarios = [
-        Scenario(network: network, path: ["svr", "dac", "fft", "out"]),
         Scenario(network: network, path: ["svr", "fft", "dac", "out"]),
       ]
 
@@ -61,8 +60,7 @@ extension Year2025 {
         for i in 1 ..< path.count {
           segments.append(Segment(
             start: path[i - 1],
-            end: path[i],
-            exclude: Set(path.filter { $0 != path[i - 1] && $0 != path[i] })
+            end: path[i]
           ))
         }
       }
@@ -74,10 +72,6 @@ extension Year2025 {
           var cache: [String: Int] = [:]
 
           func dfs(node: String, target: String) -> Int {
-            if segment.exclude.contains(node) {
-              return 0
-            }
-
             if node == target {
               return 1
             }
@@ -88,12 +82,16 @@ extension Year2025 {
 
             var result = 0
 
-            for connection in network[node]! {
-              result += dfs(node: connection, target: target)
+            if let connections = network[node] {
+              for connection in connections {
+                result += dfs(node: connection, target: target)
+              }
+
+              cache[node] = result
+              return result
             }
 
-            cache[node] = result
-            return result
+            return 0
           }
 
           counts.append(dfs(node: segment.start, target: segment.end))
@@ -106,7 +104,6 @@ extension Year2025 {
     struct Segment {
       let start: String
       let end: String
-      let exclude: Set<String>
     }
   }
 }
