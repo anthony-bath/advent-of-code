@@ -17,10 +17,9 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-cd swift
+cd swift || exit 1
 if [ "$BENCHMARK" = true ]; then
-  swift run --quiet -c release AdventOfCode ${ARGS[0]} ${ARGS[1]} --benchmark
+  swift run -c release AdventOfCode "${ARGS[@]}" --benchmark
 else
-  swift run --quiet AdventOfCode ${ARGS[0]} ${ARGS[1]}
+  swift run AdventOfCode "${ARGS[@]}"
 fi
-cd ..
