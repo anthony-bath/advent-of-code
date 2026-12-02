@@ -32,7 +32,7 @@ extension Year2024 {
       }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var current = Position(point: start, direction: .North)
       var visited = Set<Point>([start])
 
@@ -54,7 +54,7 @@ extension Year2024 {
       return visited.count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var current = Position(point: start, direction: .North)
       var visited = Set<Point>([start])
       let W = grid[0].count

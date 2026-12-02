@@ -6,7 +6,7 @@ extension Year2025 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       var position = 50
       var password = 0
 
@@ -25,7 +25,7 @@ extension Year2025 {
       return password
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var position = 50
       var password = 0
 

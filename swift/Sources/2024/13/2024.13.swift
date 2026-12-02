@@ -5,7 +5,7 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       let expr = #/X[\+|=](?<X>\d+), Y[\+|=](?<Y>\d+)/#
       var machines: [Machine] = []
 
@@ -52,7 +52,7 @@ extension Year2024 {
       return totalCost
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let expr = #/X[\+|=](?<X>\d+), Y[\+|=](?<Y>\d+)/#
       var machines: [Machine2] = []
 

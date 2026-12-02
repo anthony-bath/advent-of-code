@@ -5,11 +5,11 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       solve(numberOfRobots: 2)
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       solve(numberOfRobots: 25)
     }
 

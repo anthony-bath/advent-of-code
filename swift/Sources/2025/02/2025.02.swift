@@ -9,7 +9,7 @@ extension Year2025 {
       entries = data.components(separatedBy: ",")
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var sum = 0
 
       for entry in entries {
@@ -31,7 +31,7 @@ extension Year2025 {
       return sum
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var sum = 0
 
       for entry in entries {

@@ -5,7 +5,7 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       let sections = data.split(separator: "\n\n")
       var keys: [[Int]] = []
       var locks: [[Int]] = []
@@ -39,7 +39,7 @@ extension Year2024 {
       return fit
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       0
     }
   }

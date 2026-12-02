@@ -10,7 +10,7 @@ extension Year2024 {
       designs = lines[2...].map { String($0) }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var cache = [String: Bool]()
 
       func canForm(design: String) -> Bool {
@@ -36,7 +36,7 @@ extension Year2024 {
       return designs.filter { canForm(design: $0) }.count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var cache = [String: Int]()
 
       func countForms(design: String) -> Int {

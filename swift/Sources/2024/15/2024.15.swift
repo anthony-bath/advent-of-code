@@ -5,7 +5,7 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       let sections = data.split(separator: "\n\n")
       var map = sections[0].split(separator: "\n").map { $0.map { String($0) } }
       let commands = sections[1].split(separator: "\n").flatMap { $0.map { String($0) } }
@@ -110,7 +110,7 @@ extension Year2024 {
       return sum
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let sections = data.split(separator: "\n\n")
       var map: [[String]] = sections[0].split(separator: "\n")
         .map { line in

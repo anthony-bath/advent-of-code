@@ -3,7 +3,8 @@ import Collections
 import Foundation
 
 protocol AdventDay {
-  associatedtype Answer = Int
+  associatedtype Part1Answer = Int
+  associatedtype Part2Answer = Int
 
   /// The day of the Advent of Code challenge.
   ///
@@ -15,10 +16,10 @@ protocol AdventDay {
   init(data: String, lines: [String])
 
   /// Computes and returns the answer for part one.
-  func part1() async throws -> Answer
+  func part1() async throws -> Part1Answer
 
   /// Computes and returns the answer for part two.
-  func part2() async throws -> Answer
+  func part2() async throws -> Part2Answer
 }
 
 struct PartUnimplemented: Error {
@@ -52,7 +53,7 @@ extension AdventDay {
 
   // Default implementation of `part2`, so there aren't interruptions before
   // working on `part1()`.
-  func part2() throws -> Answer {
+  func part2() throws -> Part2Answer {
     throw PartUnimplemented(day: day, part: 2)
   }
 

@@ -37,7 +37,7 @@ extension Year2025 {
       self.gifts = gifts
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var fits = 0
 
       for tree in trees {
@@ -52,7 +52,7 @@ extension Year2025 {
       return fits
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       0
     }
   }

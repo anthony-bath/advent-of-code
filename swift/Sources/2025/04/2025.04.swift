@@ -9,7 +9,7 @@ extension Year2025 {
       grid = lines.map { $0.map { String($0) } }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var count = 0
       let W = grid[0].count
       let H = grid.count
@@ -40,7 +40,7 @@ extension Year2025 {
       return count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var count = 0
       let W = grid[0].count
       let H = grid.count

@@ -5,12 +5,12 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       lines.filter { evaluate(numbers: $0.split(whereSeparator: \.isWhitespace).map { Int($0)! }) }
         .count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var safe = 0
 
       for line in lines {

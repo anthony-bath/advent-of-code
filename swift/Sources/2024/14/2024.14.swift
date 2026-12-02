@@ -25,7 +25,7 @@ extension Year2024 {
       self.robots = robots
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       for _ in 1 ... 100 {
         for robot in robots {
           robot.move(W: W, H: H)
@@ -52,7 +52,7 @@ extension Year2024 {
       return topLeftCount * topRightCount * bottomLeftCount * bottomRightCount
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       for robot in robots {
         robot.reset()
       }

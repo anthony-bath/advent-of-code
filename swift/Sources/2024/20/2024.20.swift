@@ -63,7 +63,7 @@ extension Year2024 {
       return (time, path)
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       let (time, path) = getData()
       var cheats: Set<Cheat> = []
 
@@ -94,7 +94,7 @@ extension Year2024 {
       return cheats.count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let (time, path) = getData()
       var cheats: Set<Cheat> = []
 

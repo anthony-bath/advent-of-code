@@ -5,14 +5,14 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       let expr = #/mul\((?<X>\d{1,3}),(?<Y>\d{1,3})\)/#
       let muls = data.matches(of: expr)
 
       return muls.reduce(0) { $0 + Int($1.output.X)! * Int($1.output.Y)! }
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let expr = #/do\(\)|don't\(\)|mul\((?<X>\d{1,3}),(?<Y>\d{1,3})\)/#
       let ops = data.matches(of: expr)
 

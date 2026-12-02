@@ -15,7 +15,7 @@ extension Year2025 {
       self.network = network
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var cache: [String: Int] = [:]
 
       func dfs(_ server: String) -> Int {
@@ -40,7 +40,7 @@ extension Year2025 {
       return dfs("you")
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let scenarios = [
         Scenario(network: network, path: ["svr", "fft", "dac", "out"]),
       ]

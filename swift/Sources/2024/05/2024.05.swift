@@ -58,7 +58,7 @@ extension Year2024 {
       self.unsortedUpdates = unsortedUpdates
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var total = 0
 
       for update in sortedUpdates {
@@ -68,7 +68,7 @@ extension Year2024 {
       return total
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var total = 0
 
       for update in unsortedUpdates {

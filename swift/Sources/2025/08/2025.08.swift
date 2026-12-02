@@ -23,7 +23,7 @@ extension Year2025 {
         .filter { $0.offset % 2 == 0 }.map { $0.element }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var graph: [Geometry.Point3D: Set<Geometry.Point3D>] = lights
         .reduce(into: [:]) { $0[$1] = [] }
 
@@ -63,7 +63,7 @@ extension Year2025 {
       return circuits.map { $0.count }.sorted { $0 > $1 }[0 ... 2].reduce(1) { $1 * $0 }
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let uf = UnionFind(lights)
 
       for pair in pairs {

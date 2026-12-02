@@ -29,7 +29,7 @@ extension Year2024 {
       let y: Int
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var antinodes: Set<Point> = []
 
       for (_, positions) in antennae {
@@ -76,7 +76,7 @@ extension Year2024 {
       return antinodes.filter { $0.x >= 0 && $0.x < W && $0.y >= 0 && $0.y < H }.count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var antinodes: Set<Point> = []
 
       for (_, positions) in antennae {

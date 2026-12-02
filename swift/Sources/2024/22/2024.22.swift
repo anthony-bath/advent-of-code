@@ -9,7 +9,7 @@ extension Year2024 {
       numbers = lines.map { Int($0)! }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var total = 0
 
       for number in numbers {
@@ -25,7 +25,7 @@ extension Year2024 {
       return total
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var totalBySequence = [Sequence: Int]()
 
       for number in numbers {

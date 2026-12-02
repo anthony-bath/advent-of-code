@@ -34,11 +34,11 @@ extension Year${year} {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       0
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       0
     }
   }
@@ -107,11 +107,11 @@ struct Year${year}Day${dayPadded}Tests {
   let day = Year${year}.Day${dayPadded}(challengeYear: ${year})
 
   @Test("Day ${day}, Part 1") func part1() {
-    #expect(day.part1() as? Int == 0)
+    #expect(day.part1() == 0)
   }
 
   @Test("Day ${day}, Part 2") func part2() {
-    #expect(day.part2() as? Int == 0)
+    #expect(day.part2() == 0)
   }
 }
 `

@@ -99,7 +99,7 @@ extension Year2024 {
       }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var wires = self.wires
       var queue: [(
         left: String,
@@ -132,7 +132,7 @@ extension Year2024 {
       return Int(result, radix: 2)!
     }
 
-    func part2() -> Any {
+    func part2() -> String {
       var swaps: [String] = []
       var gates = gatesByOutput
 

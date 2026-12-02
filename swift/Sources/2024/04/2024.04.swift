@@ -19,7 +19,7 @@ extension Year2024 {
       grid = lines.map { $0.map { String($0) } }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var queue = [QueueItem]()
 
       for y in 0 ..< grid.count {
@@ -80,7 +80,7 @@ extension Year2024 {
       return count
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var queue = [Point]()
 
       for y in 1 ..< grid.count - 1 {

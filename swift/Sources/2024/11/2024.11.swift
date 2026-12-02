@@ -8,7 +8,7 @@ extension Year2024 {
       stones = data.split(separator: " ").map { Int($0)! }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var stones = self.stones
 
       for _ in 0 ..< 25 {
@@ -44,7 +44,7 @@ extension Year2024 {
       var depth: Int
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var cache = [CacheItem: Int]()
 
       func blink(stone: Int) -> (Int, Int?) {

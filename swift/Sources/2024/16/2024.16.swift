@@ -36,7 +36,7 @@ extension Year2024 {
       }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       guard let start = start, let end = end else {
         fatalError("Input does not contain a start or end")
       }
@@ -88,12 +88,12 @@ extension Year2024 {
       fatalError("No path found")
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       guard let start = start, let end = end else {
         fatalError("Input does not contain a start or end")
       }
 
-      let available = part1() as! Int
+      let available = part1()
       var costByPosition = [Position: Int]()
 
       costByPosition[Position(location: start, direction: .right)] = 0

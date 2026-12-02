@@ -21,7 +21,7 @@ extension Year2024 {
       self.bytes = bytes
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       let included = bytes[0 ... 1023]
       let start = Geometry.Point(x: 0, y: 0)
       let goal = Geometry.Point(x: W, y: H)
@@ -50,7 +50,7 @@ extension Year2024 {
       fatalError("No Path Found")
     }
 
-    func part2() -> Any {
+    func part2() -> String {
       var removeCount = 0
       let end = Geometry.Point(x: W, y: H)
       let start = Geometry.Point(x: 0, y: 0)

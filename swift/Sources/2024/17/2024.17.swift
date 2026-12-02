@@ -6,7 +6,7 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> String {
       let expr = #/\d+/#
       let matches = data.matches(of: expr)
 
@@ -18,7 +18,7 @@ extension Year2024 {
       return output.map { "\($0)" }.joined(separator: ",")
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let expr = #/\d+/#
       let matches = data.matches(of: expr)
 

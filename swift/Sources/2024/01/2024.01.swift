@@ -12,11 +12,11 @@ extension Year2024 {
       list2 = locationIds.map { $0[1] }.sorted()
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       list1.enumerated().map { abs($1 - list2[$0]) }.reduce(0, +)
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       // TODO: Could be a useful utility for frequency maps [T] -> [T: Int]
       let list2freq = list2.reduce(into: [:]) { $0[$1, default: 0] += 1 }
 

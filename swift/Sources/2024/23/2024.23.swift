@@ -19,7 +19,7 @@ extension Year2024 {
       }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var groups: Set<Set<String>> = []
 
       for (from, tos) in graph {
@@ -37,7 +37,7 @@ extension Year2024 {
       return groups.count
     }
 
-    func part2() -> Any {
+    func part2() -> String {
       var countByGroup: [Set<String>: Int] = [:]
 
       for (from, tos) in graph {

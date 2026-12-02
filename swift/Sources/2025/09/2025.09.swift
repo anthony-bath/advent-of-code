@@ -8,7 +8,7 @@ extension Year2025 {
       tiles = lines.map { Geometry.Point($0.split(separator: ",").map { Int(String($0))! }) }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var max = 0
 
       for t1 in tiles {
@@ -26,7 +26,7 @@ extension Year2025 {
       return max
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let boundary = Geometry.Polygon(tiles)
       var outside = Set<Geometry.Point>()
       var max = 0

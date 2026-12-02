@@ -24,7 +24,7 @@ extension Year2025 {
       self.machines = machines
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var total = 0
 
       for machine in machines {
@@ -67,7 +67,7 @@ extension Year2025 {
       return total
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       // solved in JS with z3 😔
       20617
     }

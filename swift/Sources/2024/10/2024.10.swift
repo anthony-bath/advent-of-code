@@ -24,7 +24,7 @@ extension Year2024 {
       }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var queue: [QueueItem] = []
       var reachedByTrailhead = [Point: Set<Point>]()
 
@@ -67,7 +67,7 @@ extension Year2024 {
       return reachedByTrailhead.values.map { $0.count }.reduce(0, +)
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var queue: [QueueItem] = trailheads.map { QueueItem(path: [$0], visited: [$0]) }
       var score = 0
 

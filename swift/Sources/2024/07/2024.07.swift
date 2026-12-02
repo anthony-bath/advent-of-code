@@ -35,7 +35,7 @@ extension Year2024 {
       return false
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       let expr = #/\d+/#
       let ops = [add, multiply]
       var total = 0
@@ -53,7 +53,7 @@ extension Year2024 {
       return total
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       let expr = #/\d+/#
       let ops = [add, multiply, or]
       var total = 0

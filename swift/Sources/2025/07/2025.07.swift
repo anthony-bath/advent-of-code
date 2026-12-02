@@ -21,7 +21,7 @@ extension Year2025 {
       }
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var beams: Set<Geometry.Point> = [start]
       var splits = 0
 
@@ -51,7 +51,7 @@ extension Year2025 {
       return splits
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var cache: [Geometry.Point: Int] = [:]
 
       func traverse(from: Geometry.Point) -> Int {

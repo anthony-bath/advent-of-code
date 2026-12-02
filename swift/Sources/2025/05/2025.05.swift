@@ -5,7 +5,7 @@ extension Year2025 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       var ranges: [(start: Int, end: Int)] = []
       var fresh = 0
 
@@ -28,7 +28,7 @@ extension Year2025 {
       return fresh
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var ranges: [(start: Int, end: Int)] = []
 
       for line in lines {

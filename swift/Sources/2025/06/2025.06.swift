@@ -5,7 +5,7 @@ extension Year2025 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       let ops = lines.last!.split(separator: " ")
       var results: [Int] = ops.map { $0 == "*" ? 1 : 0 }
 
@@ -22,7 +22,7 @@ extension Year2025 {
       return results.reduce(0) { $0 + $1 }
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var equations: [Equation] = []
 
       for (i, char) in lines.last!.enumerated() {

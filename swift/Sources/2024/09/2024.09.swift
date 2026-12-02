@@ -5,7 +5,7 @@ extension Year2024 {
     var data: String
     var lines: [String]
 
-    func part1() -> Any {
+    func part1() -> Int {
       var id = 0
       var expanded: [Int] = []
       var empty = 0
@@ -46,7 +46,7 @@ extension Year2024 {
       )
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var id = 0
       var expanded: [Block] = []
       let nums = data.split(separator: "").map { Int(String($0))! }

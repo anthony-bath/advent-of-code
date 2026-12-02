@@ -11,11 +11,11 @@ extension Year2025 {
       MAX_POSITION = lines[0].count - 1
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       lines.reduce(0) { $0 + getJoltage(from: $1, size: 2) }
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       lines.reduce(0) { $0 + getJoltage(from: $1, size: 12) }
     }
 

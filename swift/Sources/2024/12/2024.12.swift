@@ -55,7 +55,7 @@ extension Year2024 {
       self.regions = regions
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       var cost = 0
 
       for region in regions {
@@ -76,7 +76,7 @@ extension Year2024 {
       return cost
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       var cost = 0
 
       for region in regions {
