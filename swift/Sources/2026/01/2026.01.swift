@@ -15,11 +15,11 @@ extension Year2026 {
       rankedIds = freq.sorted { $0.value > $1.value }.map(\.key)
     }
 
-    func part1() -> Any {
+    func part1() -> Int {
       return rankedIds.prefix(3).reduce(1, *)
     }
 
-    func part2() -> Any {
+    func part2() -> Int {
       return rankedIds.suffix(3).reduce(1, *)
     }
   }
