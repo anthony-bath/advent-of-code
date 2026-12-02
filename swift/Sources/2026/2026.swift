@@ -2,6 +2,7 @@ struct Year2026: AdventYear {
   var days: [any AdventDay] {
     [
       Year2026.Day01(challengeYear: 2026),
+      Year2026.Day02(challengeYear: 2026),
     ]
   }
 }
