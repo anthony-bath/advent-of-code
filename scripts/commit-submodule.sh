@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 # Check if year and day arguments are provided
 if [ $# -lt 2 ]; then
@@ -9,25 +10,31 @@ fi
 
 YEAR=$1
 DAY=$2
+BRANCH=main
 
-# Navigate to the submodule directory
+# Run from the repo root regardless of where the script is invoked
+cd "$(dirname "$0")/.."
+
 cd problems
 
-# Check if there are any changes to commit
-if [ -z "$(git status --porcelain)" ]; then
-  echo "No changes to commit in problems submodule"
-  cd ..
-  exit 0
+# `git submodule update` leaves the submodule on a detached HEAD.
+# Get back onto the branch (uncommitted changes carry over) so the commit lands on it.
+if ! git symbolic-ref -q HEAD > /dev/null; then
+  echo "problems submodule is detached; switching to ${BRANCH}"
+  git checkout "${BRANCH}"
 fi
 
-# Stage all changes
-git add .
+if [ -n "$(git status --porcelain)" ]; then
+  git add .
+  git commit -m "feat: ${YEAR} day ${DAY}"
+  git push
+  echo "Committed and pushed changes in problems submodule"
+else
+  echo "No changes to commit in problems submodule"
+fi
 
-# Create commit with the specified message
-git commit -m "feat: ${YEAR} day ${DAY}"
-git push
-
-# Navigate back to parent directory
 cd ..
 
-echo "Successfully committed changes in problems submodule"
+# Stage the submodule pointer so the next commit in advent-of-code records it
+git add problems
+echo "Staged updated problems submodule pointer in advent-of-code"
