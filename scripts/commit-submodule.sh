@@ -35,6 +35,6 @@ fi
 
 cd ..
 
-# Stage the submodule pointer so the next commit in advent-of-code records it
-git add problems
-echo "Staged updated problems submodule pointer in advent-of-code"
+# The submodule pointer change is left unstaged on purpose: GitHub Desktop
+# treats an already-staged submodule pointer as uncommittable, so tick
+# `problems` in Desktop (or `git add problems`) when committing advent-of-code.

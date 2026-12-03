@@ -33,7 +33,7 @@ extension AdventDay {
     let typeName = String(reflecting: Self.self)
 
     guard let i = typeName.lastIndex(where: { !$0.isNumber }),
-          let day = Int(typeName[i...].dropFirst())
+      let day = Int(typeName[i...].dropFirst())
     else {
       fatalError(
         """
@@ -60,7 +60,9 @@ extension AdventDay {
   /// An initializer that loads the test data from the corresponding data file.
   init(challengeYear: Int) {
     let data = Self.loadData(challengeDay: Self.day, challengeYear: challengeYear)
-    let lines = data.components(separatedBy: .newlines)
+    var lines = data.components(separatedBy: .newlines)
+    if lines.last?.isEmpty == true { lines.removeLast() }
+
     self.init(data: data, lines: lines)
   }
 
