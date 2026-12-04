@@ -2,93 +2,41 @@ import Algorithms
 
 extension Year2026 {
   struct Day04: AdventDay {
-    var data: String
-    var lines: [String]
+    let BLANK = UInt8(ascii: "?")
+    let barcodes: [[UInt8]]
 
-    func part1() -> Int {
-      var total = 0
+    init(data _: String, lines: [String]) {
+      barcodes = lines.map { Array($0.utf8) }
+    }
 
-      for line in lines {
-        let chars = line.map { $0 }
-        var colors: Set<String.Element> = []
-        var blanks = 0
+    func findMinInstructions(for barcode: [UInt8]) -> Int {
+      guard barcode.count > 1 else { return barcode.count }
 
-        for char in chars {
-          if char == "?" {
-            blanks += 1
-          } else {
-            colors.insert(char)
+      candidate: for n in 1..<barcode.count {
+        for offset in 0..<n {
+          var expected = BLANK
+
+          for i in stride(from: offset, to: barcode.count, by: n) {
+            let color = barcode[i]
+            if color == BLANK { continue }
+            if expected != BLANK && color != expected { continue candidate }
+
+            expected = color
           }
         }
 
-        if colors.count <= 1 {
-          total += 1
-          continue
-        }
-
-        var n = colors.count
-
-        while n <= 8 {
-          let parts = chars.chunked(into: n)
-          var satisfied = true
-
-          for i in stride(from: 0, to: n, by: 1) {
-            let result = parts.allSatisfy { p1 in
-              return parts.allSatisfy { p2 in
-                return i >= p1.count || i >= p2.count || p2[i] == p1[i] || p2[i] == "?"
-                  || p1[i] == "?"
-              }
-            }
-
-            if !result {
-              satisfied = false
-              break
-            }
-          }
-
-          if satisfied {
-            break
-          } else {
-            n += 1
-          }
-        }
-
-        total += n
+        return n
       }
 
-      return total
+      return barcode.count
+    }
+
+    func part1() -> Int {
+      barcodes.map(findMinInstructions).reduce(0, +)
     }
 
     func part2() -> Int {
-      var n = 10
-      let chars = lines.joined().map { $0 }
-
-      while n < 2000 {
-        let parts = chars.chunked(into: n)
-        var satisfied = true
-
-        for i in stride(from: 0, to: n, by: 1) {
-          let result = parts.allSatisfy { p1 in
-            return parts.allSatisfy { p2 in
-              return i >= p1.count || i >= p2.count || p2[i] == p1[i] || p2[i] == "?"
-                || p1[i] == "?"
-            }
-          }
-
-          if !result {
-            satisfied = false
-            break
-          }
-        }
-
-        if satisfied {
-          return n
-        } else {
-          n += 1
-        }
-      }
-
-      return 0
+      findMinInstructions(for: barcodes.flatMap { $0 })
     }
   }
 }
