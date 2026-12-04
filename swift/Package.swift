@@ -8,6 +8,7 @@ let package = Package(
     name: "AdventOfCode",
     platforms: [.macOS(.v15)],
     dependencies: [
+        .package(path: "../../z3-swift"),
         .package(
             url: "https://github.com/apple/swift-algorithms.git",
             .upToNextMajor(from: "1.2.0")
@@ -31,6 +32,7 @@ let package = Package(
         .executableTarget(
             name: "AdventOfCode",
             dependencies: [
+                .product(name: "Z3", package: "z3-swift"),
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
                 .product(name: "Algorithms", package: "swift-algorithms"),
                 .product(name: "Collections", package: "swift-collections"),
