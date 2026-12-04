@@ -1,4 +1,5 @@
 import ArgumentParser
+import Foundation
 
 let allChallenges: [any AdventYear] = [
   Year2023(),
@@ -22,7 +23,7 @@ struct AdventOfCode: AsyncParsableCommand {
     allChallenges.first(where: { $0.year == year })!.days.first(where: { $0.day == day })!
   }
 
-  func run<T>(part: () async throws -> T, named: String) async -> Duration {
+  func run<T>(part: () async throws -> T, named: String) async {
     var result: Result<T, Error>?
     let timing = await ContinuousClock().measure {
       do {
@@ -31,32 +32,42 @@ struct AdventOfCode: AsyncParsableCommand {
         result = .failure(error)
       }
     }
+    let style = Duration.UnitsFormatStyle(
+      allowedUnits: [.seconds, .milliseconds, .microseconds],
+      width: .narrow,
+      maximumUnitCount: 1,
+      fractionalPart: .show(length: 3)
+    )
+    let label = "\(named) (\(timing.formatted(style)))"
     switch result! {
-    case let .success(success):
-      print("\(named): \(success)")
-    case let .failure(failure as PartUnimplemented):
-      print("Day \(failure.day) part \(failure.part) unimplemented")
-    case let .failure(failure):
-      print("\(named): Failed with error: \(failure)")
+    case .success(let success):
+      print("\(label): \(success)")
+    case .failure(let failure as PartUnimplemented):
+      print("\(label): Day \(failure.day) part \(failure.part) unimplemented")
+    case .failure(let failure):
+      print("\(label): Failed with error: \(failure)")
     }
-    return timing
   }
 
   func run() async throws {
     let challenges = [selectedChallenge]
+    #if DEBUG
+      let configuration = "DEBUG"
+    #else
+      let configuration = "RELEASE"
+    #endif
 
     for challenge in challenges {
-      print("Executing Advent of Code challenge \(challenge.day)...")
+      print("\n[\(configuration)] Advent of Code \(year) Day \(challenge.day)\n")
 
-      let timing1: Duration = await run(part: challenge.part1, named: "Part 1")
-      let timing2: Duration = await run(part: challenge.part2, named: "Part 2")
+      await run(part: challenge.part1, named: "Part 1")
+      await run(part: challenge.part2, named: "Part 2")
 
-      if benchmark {
-        print("Part 1 took \(timing1), part 2 took \(timing2).")
-        #if DEBUG
+      #if DEBUG
+        if benchmark {
           print("Looks like you're benchmarking debug code. Try swift run -c release")
-        #endif
-      }
+        }
+      #endif
     }
   }
 }
