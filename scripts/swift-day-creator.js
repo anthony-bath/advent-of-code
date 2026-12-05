@@ -43,7 +43,7 @@ extension Year${year} {
     }
   }
 }
-`
+`,
   );
 }
 
@@ -82,7 +82,7 @@ const descriptionMarkdown = path.join(
   'problems',
   'descriptions',
   year,
-  `${dayPadded}.md`
+  `${dayPadded}.md`,
 );
 
 if (!fs.existsSync(descriptionMarkdown)) {
@@ -101,6 +101,7 @@ if (!fs.existsSync(testsFile)) {
   fs.writeFileSync(
     testsFile,
     `import Testing
+
 @testable import AdventOfCode
 
 struct Year${year}Day${dayPadded}Tests {
@@ -114,6 +115,6 @@ struct Year${year}Day${dayPadded}Tests {
     #expect(day.part2() == 0)
   }
 }
-`
+`,
   );
 }
