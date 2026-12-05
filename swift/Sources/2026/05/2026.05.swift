@@ -25,8 +25,20 @@ extension Year2026 {
 
       func buildReplaceFunction(from: Int, to: Int) -> (Int) -> Int {
         return {
-          let result = Int(String($0).replacing("\(from)", with: "\(to)"))!
-          return result > 9999 ? $0 : result
+          var n = $0
+          var result = $0
+          var place = 1
+
+          repeat {
+            if n % 10 == from {
+              result += (to - from) * place
+            }
+
+            n /= 10
+            place *= 10
+          } while n != 0
+
+          return result
         }
       }
 
@@ -107,22 +119,23 @@ extension Year2026 {
     }
 
     func part2() -> Int {
-      var seen: Set<Int> = []
-      var queue: [Int] = [0]
+      var seen = [Bool](repeating: false, count: 10_000)
+      var sum = 0
+      var stack: [Int] = [0]
 
-      while queue.count > 0 {
-        let next = queue.popLast()!
+      while let value = stack.popLast() {
+        for button in buttons {
+          let next = button(value)
 
-        if !seen.contains(next) {
-          seen.insert(next)
-
-          for button in buttons {
-            queue.append(button(next))
+          if !seen[next] {
+            seen[next] = true
+            sum += next
+            stack.append(next)
           }
         }
       }
 
-      return seen.reduce(0, +)
+      return sum
     }
   }
 }
