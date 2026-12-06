@@ -28,7 +28,7 @@ enum Math {
     }
 
     var result = numbers[0]
-    for i in 1 ..< numbers.count {
+    for i in 1..<numbers.count {
       result = (result * numbers[i]) / gcd([result, numbers[i]])
     }
     return result
@@ -61,5 +61,45 @@ enum Math {
 
   static func powInt(_ x: Int, _ y: Int) -> Int {
     Int(pow(Double(x), Double(y)))
+  }
+
+  static func toOctal(_ value: Int) -> Int {
+    var n = value
+    var result = 0
+    var place = 1
+
+    while n != 0 {
+      result += (n % 8) * place
+      n /= 8
+      place *= 10
+    }
+
+    return result
+  }
+
+  /// Returns the integer formed by replacing every occurrence of one decimal digit with another.
+  ///
+  /// For example, `Math.replace(1, with: 8, in: 101)` returns `808`.
+  /// Zero counts as a single digit, so `Math.replace(0, with: 8, in: 0)` returns `8`.
+  ///
+  /// - Parameters:
+  ///   - from: The digit to find, in `0...9`.
+  ///   - with: The replacement digit, in `0...9`.
+  ///   - in: The nonnegative integer whose digits to search.
+  static func replace(_ from: Int, with: Int, in: Int) -> Int {
+    var n = `in`
+    var result = `in`
+    var place = 1
+
+    repeat {
+      if n % 10 == from {
+        result += (with - from) * place
+      }
+
+      n /= 10
+      place *= 10
+    } while n != 0
+
+    return result
   }
 }

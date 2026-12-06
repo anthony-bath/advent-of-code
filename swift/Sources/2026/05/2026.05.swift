@@ -5,117 +5,24 @@ extension Year2026 {
     let buttons: [(Int) -> Int]
 
     init(data: String, lines _: [String]) {
-      func backspace(_ input: Int) -> Int {
-        (input - (input % 10)) / 10
-      }
-
-      func octal(_ input: Int) -> Int {
-        var n = input
-        var result = 0
-        var place = 1
-
-        while n != 0 {
-          result += (n % 8) * place
-          n /= 8
-          place *= 10
-        }
-
-        return result > 9999 ? input : result
-      }
-
-      func buildReplaceFunction(from: Int, to: Int) -> (Int) -> Int {
-        return {
-          var n = $0
-          var result = $0
-          var place = 1
-
-          repeat {
-            if n % 10 == from {
-              result += (to - from) * place
-            }
-
-            n /= 10
-            place *= 10
-          } while n != 0
-
-          return result
-        }
-      }
-
-      func buildAppendFunction(with: Int) -> (Int) -> Int {
-        return {
-          if $0 == 0 {
-            return with
-          }
-
-          let result = $0 * 10 + with
-          return result > 9999 ? $0 : result
-        }
-      }
-
-      func buildDivideFunction(with: Int) -> (Int) -> Int {
-        return { $0 / with }
-      }
-
-      func buildMultiplyFunction(with: Int) -> (Int) -> Int {
-        return {
-          let result = $0 * with
-          return result > 9999 ? $0 : result
-        }
-      }
-
-      var buttons: [(Int) -> Int] = [backspace, octal]
-      let labels =
-        data
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-        .split(separator: " ")
-        .map(String.init)
-
-      for label in labels {
-        guard !["[bksp]", "[oct]"].contains(label) else { continue }
-        let raw = label.replacing(#/[\[\]]/#, with: "")
-
-        if raw.contains("->") {
-          let parts =
-            raw
-            .split(separator: "->")
-            .compactMap { Int($0) }
-
-          buttons.append(buildReplaceFunction(from: parts[0], to: parts[1]))
-        } else if raw.contains("/") {
-          let divisor = Int(raw.suffix(1))!
-          buttons.append(buildDivideFunction(with: divisor))
-        } else if raw.contains("*") {
-          let multiplier = Int(raw.suffix(1))!
-          buttons.append(buildMultiplyFunction(with: multiplier))
-        } else {
-          let replacement = Int(raw.suffix(1))!
-          buttons.append(buildAppendFunction(with: replacement))
-        }
-      }
-
-      self.buttons = buttons
+      buttons = data.split(whereSeparator: \.isWhitespace).map(Self.makeButton)
     }
 
     func part1() -> Int {
-      var seen: Set<Int> = [0]
+      var seen: Set<Int> = []
 
-      func dfs(from: Int, depth: Int = 0) {
-        if depth > 2 {
-          return
-        }
+      func dfs(from value: Int, depth: Int = 0) -> Int {
+        var sum = seen.insert(value).inserted ? value : 0
+        guard depth < 3 else { return sum }
 
         for button in buttons {
-          let next = button(from)
-          seen.insert(next)
-
-          dfs(from: next, depth: depth + 1)
+          sum += dfs(from: button(value), depth: depth + 1)
         }
+
+        return sum
       }
 
-      dfs(from: 0)
-
-      return seen.reduce(0, +)
+      return dfs(from: 0)
     }
 
     func part2() -> Int {
@@ -126,16 +33,46 @@ extension Year2026 {
       while let value = stack.popLast() {
         for button in buttons {
           let next = button(value)
+          guard next < 10000, !seen[next] else { continue }
 
-          if !seen[next] {
-            seen[next] = true
-            sum += next
-            stack.append(next)
-          }
+          seen[next] = true
+          sum += next
+          stack.append(next)
+
         }
       }
 
       return sum
+    }
+
+    static func makeButton(_ token: Substring) -> (Int) -> Int {
+      let label = token.dropFirst().dropLast()
+
+      switch label {
+      case "bksp": return { $0 / 10 }
+      case "oct": return Math.toOctal
+      default: break
+      }
+
+      if label.first == "*" {
+        let factor = Int(label.dropFirst())!
+        return { $0 * factor }
+      }
+
+      if label.first == "/" {
+        let divisor = Int(label.dropFirst())!
+        return { $0 / divisor }
+      }
+
+      if let arrow = label.firstRange(of: "->") {
+        let from = Int(label[..<arrow.lowerBound])!
+        let to = Int(label[arrow.upperBound...])!
+
+        return { Math.replace(from, with: to, in: $0) }
+      }
+
+      let digit = Int(label)!
+      return { $0 * 10 + digit }
     }
   }
 }
