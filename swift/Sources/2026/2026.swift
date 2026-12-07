@@ -6,6 +6,7 @@ struct Year2026: AdventYear {
       Year2026.Day03(challengeYear: 2026),
       Year2026.Day04(challengeYear: 2026),
       Year2026.Day05(challengeYear: 2026),
+      Year2026.Day06(challengeYear: 2026),
     ]
   }
 }
