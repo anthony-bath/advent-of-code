@@ -15,6 +15,10 @@ enum Geometry {
       y = coords[1]
     }
 
+    static func between(_ p1: Point, _ p2: Point) -> Point {
+      return Point(x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2)
+    }
+
     func add(_ delta: (dx: Int, dy: Int)) -> Point {
       Point(x: x + delta.dx, y: y + delta.dy)
     }
@@ -138,8 +142,7 @@ enum Geometry {
         let x = start.x
         let y = other.start.y
 
-        return other.minX < x && x < other.maxX &&
-          minY < y && y < maxY
+        return other.minX < x && x < other.maxX && minY < y && y < maxY
       }
 
       // Parallel edges (both horizontal or both vertical) don't cross
@@ -158,7 +161,7 @@ enum Geometry {
 
       var edges: [Edge] = []
 
-      for i in 1 ..< points.count {
+      for i in 1..<points.count {
         edges.append(Edge(start: points[i - 1], end: points[i]))
       }
 
