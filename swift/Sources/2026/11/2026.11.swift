@@ -9,17 +9,13 @@ extension Year2026 {
 
       for line in lines {
         let parts = line.components(separatedBy: " ")
-        let operation: (Int) -> Int
+        let operation: Operation
         var condition: Condition?
-        let opValue = Int(parts[parts[2] == "acc" ? 4 : 2])!
-        let inverseOperation: (Int) -> Int
 
         if parts[2] == "acc" {
-          operation = { $0 + opValue }
-          inverseOperation = { $0 - opValue }
+          operation = .add(Int(parts[4])!)
         } else {
-          operation = { opValue - $0 }
-          inverseOperation = { opValue - $0 }
+          operation = .subtractFrom(Int(parts[2])!)
         }
 
         if parts.count == 9 {
@@ -27,13 +23,7 @@ extension Year2026 {
           condition = parts[7] == ">" ? .greaterThan(threshold) : .lessThan(threshold)
         }
 
-        instructions.append(
-          Instruction(
-            condition: condition,
-            operation: operation,
-            inverseOperation: inverseOperation
-          )
-        )
+        instructions.append(Instruction(condition: condition, operation: operation))
       }
 
       self.instructions = instructions
@@ -44,28 +34,34 @@ extension Year2026 {
     }
 
     func part2() -> Int {
-      var inputs = RangeSet(2026..<2027)
+      var inputs = [2026..<2027]
 
       for instruction in instructions.reversed() {
-        var nextInputs = RangeSet<Int>()
-
-        for range in inputs.ranges {
-          let a = instruction.inverseOperation(range.lowerBound)
-          let b = instruction.inverseOperation(range.upperBound - 1)
-          let before = min(a, b)..<(max(a, b) + 1)
-
-          if let condition = instruction.condition {
-            nextInputs.insert(contentsOf: condition.split(before).executed)
-            nextInputs.insert(contentsOf: condition.split(range).skipped)
-          } else {
-            nextInputs.insert(contentsOf: before)
-          }
-        }
-
-        inputs = nextInputs
+        inputs = instruction.values(leadingTo: inputs)
       }
 
-      return inputs.ranges.reduce(0) { $0 + $1.count }
+      return inputs.reduce(0) { $0 + $1.count }
+    }
+
+    enum Operation {
+      case add(Int)
+      case subtractFrom(Int)
+
+      func apply(_ acc: Int) -> Int {
+        switch self {
+        case .add(let k): acc + k
+        case .subtractFrom(let k): k - acc
+        }
+      }
+
+      func inverseRange(_ target: Range<Int>) -> Range<Int> {
+        switch self {
+        case .add(let k):
+          (target.lowerBound - k)..<(target.upperBound - k)
+        case .subtractFrom(let k):
+          (k - (target.upperBound - 1))..<(k - target.lowerBound + 1)
+        }
+      }
     }
 
     enum Condition {
@@ -80,17 +76,16 @@ extension Year2026 {
       }
 
       func split(_ range: Range<Int>) -> SplitResult {
-        let low = range.lowerBound
-        let high = range.upperBound
-
         switch self {
         case .lessThan(let threshold):
-          let cut = min(max(threshold, low), high)
-          return SplitResult(executed: low..<cut, skipped: cut..<high)
+          let halves = range.split(at: threshold)
+          return SplitResult(executed: halves.lower, skipped: halves.upper)
 
         case .greaterThan(let threshold):
-          let cut = threshold >= high ? high : max(threshold + 1, low)
-          return SplitResult(executed: cut..<high, skipped: low..<cut)
+          let cut = threshold < range.upperBound ? threshold + 1 : range.upperBound
+          let halves = range.split(at: cut)
+
+          return SplitResult(executed: halves.upper, skipped: halves.lower)
         }
       }
     }
@@ -102,15 +97,31 @@ extension Year2026 {
 
     struct Instruction {
       let condition: Condition?
-      let operation: (Int) -> Int
-      let inverseOperation: (Int) -> Int
+      let operation: Operation
 
       func execute(_ acc: Int) -> Int {
         if let condition {
-          return condition.satisfies(acc) ? operation(acc) : acc
+          return condition.satisfies(acc) ? operation.apply(acc) : acc
         }
 
-        return operation(acc)
+        return operation.apply(acc)
+      }
+
+      func values(leadingTo targets: [Range<Int>]) -> [Range<Int>] {
+        var candidates: [Range<Int>] = []
+
+        for target in targets {
+          let before = operation.inverseRange(target)
+
+          if let condition {
+            candidates.append(condition.split(before).executed)
+            candidates.append(condition.split(target).skipped)
+          } else {
+            candidates.append(before)
+          }
+        }
+
+        return mergeRanges(candidates)
       }
     }
   }
