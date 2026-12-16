@@ -3,13 +3,9 @@ import Collections
 
 extension Year2026 {
   struct Day12: AdventDay {
-    var rooms: [String: Room]
-    var roomSize: Int
-
-    let westOpening: Geometry.Point
-    let northOpening: Geometry.Point
-    let eastOpening: Geometry.Point
-    let southOpening: Geometry.Point
+    let rooms: [String: Room]
+    let roomSize: Int
+    let openings: [Geometry.Point]
 
     enum Direction: Int, CaseIterable {
       case north = 0
@@ -46,159 +42,110 @@ extension Year2026 {
           $0.map(String.init)
         }
 
-        var pathLengths: [[Int]] = Array(repeating: Array(repeating: Int.max, count: 4), count: 4)
+        var mLengths: [[Int]] = Array(repeating: Array(repeating: Int.max, count: 4), count: 4)
 
-        for (dir, point) in openings.enumerated() {
+        for (from, point) in openings.enumerated() {
           let distances = Grid.getDistances(in: mundaneTemplate, from: point)
-          let from: Direction = Direction(rawValue: dir)!
-
-          for to in Direction.allCases {
-            guard from != to else { continue }
-
-            let toPoint = openings[to.rawValue]
-
-            pathLengths[from.rawValue][to.rawValue] = distances[toPoint.y][toPoint.x]
-            pathLengths[to.rawValue][from.rawValue] = distances[toPoint.y][toPoint.x]
+          for (to, target) in openings.enumerated() where from != to {
+            mLengths[from][to] = distances[target.y][target.x]
           }
         }
 
-        var lines: [String] = []
-
-        for row in pathLengths {
-          var line: String = ""
-
-          for dist in row {
-            if dist == Int.max {
-              line += "-"
-            } else {
-              line += "\(dist)"
-            }
-          }
-
-          lines.append(line)
-        }
-
-        print("Room \(name)")
-        print(lines.joined(separator: "\n"))
-        print()
-
-        rooms[name] = Room(
-          name: name,
-          recursiveTemplate: recursiveTemplate,
-          mundaneTemplate: mundaneTemplate,
-          pathLengths: pathLengths
-        )
-
+        rooms[name] = Room(recursiveTemplate: recursiveTemplate, mLengths: mLengths)
       }
 
-      self.westOpening = westOpening
-      self.northOpening = northOpening
-      self.eastOpening = eastOpening
-      self.southOpening = southOpening
+      self.openings = openings
       self.rooms = rooms
       self.roomSize = roomSize
     }
 
     func part1() -> Int {
-      var distanceByDepthByRoom: [Int: [String: Int]] = [:]
+      var distances = rooms.mapValues(\.mLengths)
 
-      for y in (0..<roomSize) {
-        print("Start: x = \(0), y = \(y), Room: \(rooms["T"]!.recursiveTemplate[y][0])")
-
-        let distance = getRecursiveDistances(
-          from: Geometry.Point(x: 0, y: y),
-          in: rooms["T"]!.recursiveTemplate
-        )
-
-        printDistance(distance)
-        print()
-      }
-
-      return 0
-    }
-
-    func part2() -> Int {
-      0
-    }
-
-    struct QueueItem: Hashable {
-      var point: Geometry.Point
-      var from: Direction
-    }
-
-    func getRecursiveDistances(from point: Geometry.Point, in template: [[String]]) -> [[Int]] {
-      var queue: Deque<QueueItem> = []
-      var visited: Set<QueueItem> = []
-      var distance = Array(repeating: Array(repeating: Int.max, count: roomSize), count: roomSize)
-
-      queue.append(QueueItem(point: point, from: .west))
-      distance[point.y][point.x] = 0
-
-      while queue.count > 0 {
-        let next = queue.popFirst()!
-
-        visited.insert(next)
-
-        let neighbors = [
-          next.point.topNeighbor,
-          next.point.rightNeighbor,
-          next.point.bottomNeighbor,
-          next.point.leftNeighbor,
-        ]
-
-        print("At (\(next.point.x),\(next.point.y)) [\(template.at(next.point)!)]")
-        for to in Direction.allCases {
-          guard to != next.from else { continue }
-
-          let room = rooms[template.at(next.point)!]!
-          let steps = room.pathLengths[next.from.rawValue][to.rawValue]
-
-          if steps == Int.max {
-            print("  🅧 \(next.from) -> \(to)")
-            continue
-          }
-
-          let neighbor = neighbors[to.rawValue]
-          let neighborQueueItem = QueueItem(point: neighbor, from: to.opposite())
-          guard template.at(neighbor) != nil, !visited.contains(neighborQueueItem) else { continue }
-
-          print(
-            "  ✔ \(next.from) -> \(to) [\(template.at(neighbor)!)] (\(neighbor.x),\(neighbor.y)) {\(steps)}"
-          )
-
-          if distance[neighbor.y][neighbor.x] > distance[next.point.y][next.point.x] + steps + 1 {
-            distance[neighbor.y][neighbor.x] = distance[next.point.y][next.point.x] + steps + 1
-          }
-
-          queue.append(neighborQueueItem)
+      for _ in 1...9 {
+        distances = rooms.mapValues { room in
+          getRecursiveDistances(for: room.recursiveTemplate, with: distances)
         }
       }
 
-      return distance
+      return distances["T"]![Direction.west.rawValue][Direction.east.rawValue]
     }
 
-    func printDistance(_ distance: [[Int]]) {
-      let maxValue = distance.joined().filter { $0 != Int.max }.max() ?? 0
-      let width = String(maxValue).count + 1  // +1 leaves a space between cells
+    struct QueueItem: Comparable {
+      let distance: Int
+      let point: Geometry.Point
+      let entry: Direction
 
-      func pad(_ s: String) -> String {
-        String(repeating: " ", count: max(0, width - s.count)) + s
+      static func < (lhs: Self, rhs: Self) -> Bool {
+        (lhs.distance, lhs.point.y, lhs.point.x, lhs.entry.rawValue)
+          < (rhs.distance, rhs.point.y, rhs.point.x, rhs.entry.rawValue)
+      }
+    }
+
+    func getRecursiveDistances(for template: [[String]], with openingLengths: [String: [[Int]]])
+      -> [[Int]]
+    {
+      var rLengths = Array(repeating: Array(repeating: Int.max, count: 4), count: 4)
+
+      for start in Direction.allCases {
+        let from = start.rawValue
+        let point = openings[from]
+
+        var distance = Array(
+          repeating: Array(
+            repeating: Array(repeating: Int.max, count: roomSize),
+            count: roomSize
+          ),
+          count: 4
+        )
+
+        var queue = Heap<QueueItem>()
+        distance[from][point.y][point.x] = 0
+        queue.insert(QueueItem(distance: 0, point: point, entry: start))
+
+        while let next = queue.popMin() {
+          let point = next.point
+          let entry = next.entry.rawValue
+          guard next.distance == distance[entry][point.y][point.x] else { continue }
+
+          let lengths = openingLengths[template.at(point)!]![entry]
+          let neighbors = [
+            point.topNeighbor, point.rightNeighbor, point.bottomNeighbor, point.leftNeighbor,
+          ]
+
+          for exit in Direction.allCases where exit != next.entry {
+            let to = exit.rawValue
+            guard lengths[to] != Int.max else { continue }
+
+            let total = next.distance + lengths[to]
+            if point == openings[to] {
+              // Stop at the outer opening. Only crossing into another subroom costs a step.
+              if from != to {
+                rLengths[from][to] = min(rLengths[from][to], total)
+              }
+
+              continue
+            }
+
+            let neighbor = neighbors[to]
+            guard template.at(neighbor) != nil else { continue }
+
+            let side = exit.opposite()
+            let newDistance = total + 1
+            guard newDistance < distance[side.rawValue][neighbor.y][neighbor.x] else { continue }
+
+            distance[side.rawValue][neighbor.y][neighbor.x] = newDistance
+            queue.insert(QueueItem(distance: newDistance, point: neighbor, entry: side))
+          }
+        }
       }
 
-      let output = distance.map { row in
-        row.map { $0 == Int.max ? pad("#") : pad(String($0)) }.joined()
-      }
-
-      print()
-      print(output.joined(separator: "\n"))
-      print()
+      return rLengths
     }
 
     struct Room {
-      let name: String
       let recursiveTemplate: [[String]]
-      let mundaneTemplate: [[String]]
-      let pathLengths: [[Int]]
+      let mLengths: [[Int]]
     }
   }
 }

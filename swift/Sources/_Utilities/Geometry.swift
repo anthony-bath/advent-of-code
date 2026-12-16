@@ -1,7 +1,7 @@
 import Foundation
 
 enum Geometry {
-  struct Point: Hashable {
+  struct Point: Hashable, Equatable {
     var x: Int
     var y: Int
 
