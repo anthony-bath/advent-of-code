@@ -20,7 +20,7 @@ enum ArrayUtilities {
 
 extension Array where Element == [String] {
   func at(_ point: Geometry.Point) -> String? {
-    guard point.x >= 0, point.x < count, point.y >= 0, point.y < self[0].count else {
+    guard point.x >= 0, point.x < self[0].count, point.y >= 0, point.y < count else {
       return nil
     }
 
